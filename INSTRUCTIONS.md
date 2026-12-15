@@ -17,3 +17,6 @@ Mais aussi l'utilisateur pourra emettre une annonce soit pour donner ses disponi
 --TODO--Ceci sera un saas. la tech utilisée sera en RUST (à définir).
 Le design reste à définir tout comme le logo. Mais le principe est un site "santé/bienveillance", donc un visuel simple comme celui d'Alan.
 
+
+
+
