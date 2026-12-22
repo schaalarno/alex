@@ -10,6 +10,8 @@ Kit complet pour valider le produit avant de coder.
 | `consignes-google-forms.md` | Checklist de configuration du formulaire (taux de complétion) |
 | `diffusion.md` | Messages de diffusion + plan de vague 1 (réseau, 0 €) |
 | `analyse.py` | Script d'analyse de l'export CSV → rapport markdown |
+| `dashboard.html` + `dashboard.css` + `dashboard.js` | Dashboard dans le navigateur : lit `data/reponses.csv` en direct (logique identique à `analyse.py` : mêmes questions, mêmes croisements) |
+| `lancer-dashboard.bat` | Démarre un serveur local (WSL) et ouvre le dashboard |
 | `data/` | `suivi-vague1.md` (tracking) + `gen_test_csv.py` (jeu de données synthétique pour tester l'analyse) + `reponses.csv` (à créer : export des réponses) |
 
 ## Workflow
@@ -26,8 +28,12 @@ Kit complet pour valider le produit avant de coder.
    > Ce poste n'a pas de Python natif (juste un stub Microsoft Store) : passer par WSL —
    > `wsl -d Ubuntu --cd /mnt/c/works/@alex/market-research python3 analyse.py data/reponses.csv data/rapport.md`
    > (ou installer Python d'abord : `winget install Python.Python.3.13`).
-6. Lire le rapport → décisions MVP (activités, mode groupe, tarif horaire, critères de matching, confiance)
-7. Go/no-go vague 2 : panel représentatif MIS Group (~250 € HT / 500 répondants / 24 h) si les hypothèses tiennent mais que l'échantillon vague 1 est trop biaisé
+6. Visualiser dans le navigateur : double-clicker `lancer-dashboard.bat`
+   (démarre un serveur local via WSL) → http://localhost:8000/dashboard.html
+   Le dashboard lit `data/reponses.csv` en direct ; tant qu'il n'existe pas,
+   il propose de charger le jeu de test (`data/reponses_test.csv`).
+7. Lire le rapport → décisions MVP (activités, mode groupe, tarif horaire, critères de matching, confiance)
+8. Go/no-go vague 2 : panel représentatif MIS Group (~250 € HT / 500 répondants / 24 h) si les hypothèses tiennent mais que l'échantillon vague 1 est trop biaisé
 
 ## Hypothèses à valider
 

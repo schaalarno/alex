@@ -27,3 +27,10 @@ Workflow (details in `market-research/README.md`): questionnaire → Google Form
 - Test without real data: `python data/gen_test_csv.py` writes a synthetic `data/reponses_test.csv` (120 rows, seeded → reproducible, covers all 13 questions incl. multi-select Q6/Q7/Q11 and the Q13 scale). Run `analyse.py` against it; a good run prints no `⚠️` warnings and the report has all Q1–Q13 sections plus the two cross-tabs.
 - CSV format is a Google Forms export: header row = question texts; multi-select questions (Q6/Q7/Q11) get **one column per option**; Q13 is a 1–5 linear scale. Files are read as `utf-8-sig` (Google exports carry a BOM) — keep CSVs UTF-8.
 - Questions are resolved by **case-insensitive substring** match of the header against the `QUESTIONS` table in `analyse.py`. If you reword or renumber a question in `questionnaire.md`, update `QUESTIONS` in the same change, or that section will be missing from the report (a `⚠️` warning is printed).
+
+### dashboard
+
+- `dashboard.html` + `dashboard.css` + `dashboard.js` + `lancer-dashboard.bat` : visualize `data/reponses.csv` in the browser (no external dependencies).
+- Its `QUESTIONS` table must stay in sync with `analyse.py` (same needles, same types, same cross-tabs Q2×Q5 and Q4×Q8); update both in the same change.
+- `fetch()` is blocked under `file://` → serve the folder over HTTP (`lancer-dashboard.bat`, or WSL `python3 -m http.server 8000 --bind 127.0.0.1` from `market-research/`).
+- Pure functions (`parseCSV`, `calculerStats`, …) are exported for Node (v26 available on this machine) to test the dashboard without a browser.

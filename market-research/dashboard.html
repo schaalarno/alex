@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — enquête ALEX</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <h1>ALEX — Tableau de bord de l'enquête</h1>
+        <p class="sous-titre">13 questions · créer du lien entre particuliers, amis à l'heure</p>
+        <p class="meta" id="meta">Chargement en cours…</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btn-recharger">Recharger</button>
+      </div>
+    </header>
+
+    <main id="contenu" aria-live="polite">
+      <section class="carte etat">
+        <h2>Chargement…</h2>
+        <p>Lecture de <code>data/reponses.csv</code>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Kit d'étude de marché — ALEX · le dashboard lit <code>data/reponses.csv</code> (export Google Forms) ·
+      logique alignée sur <code>analyse.py</code> · ouvrir via <code>lancer-dashboard.bat</code> ou un serveur local.</p>
+    </footer>
+  </div>
+  <script src="dashboard.js"></script>
+</body>
+</html>
