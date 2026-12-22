@@ -1,12 +1,13 @@
 # ALEX
 
-Site de mise en relation entre personnes. 
-Il permet à des Particuliers de prester leur accompagnement aupres d'autres particuliers. 
+Site pour créer du lien entre particuliers, inspiré des « amis à l'heure » au Japon :
+rencontrer quelqu'un une heure (café, promenade, discussion…), en personne ou en ligne.
 
-Le site permet à toute personne inscrite d'être accompagnateur et/ou accompagnant.
+Le temps passé avec quelqu'un peut être payé : toute personne inscrite peut être
+« accompagnateur » (prestataire, payé à l'heure) et/ou « accompagnant » (client).
 
-Pour mettre en relation, l'utilisateur pourra alors chercher directement des profil en fonction de plusieurs critères. 
-Mais aussi l'utilisateur pourra emettre une annonce soit pour donner ses disponibilités (réponse à une demande) ou proposant une activité (appel d'offre).
+Pour mettre en relation, l'utilisateur pourra alors chercher directement des profils en fonction de plusieurs critères. 
+Mais aussi l'utilisateur pourra émettre une annonce soit pour donner ses disponibilités (réponse à une demande) ou proposant une activité (appel d'offre). 
 
 # MARCHÉ
 
@@ -14,7 +15,13 @@ Mais aussi l'utilisateur pourra emettre une annonce soit pour donner ses disponi
 
 # SITE
 
---TODO--Ceci sera un saas. la tech utilisée sera en RUST (à définir).
+--TODO--Ceci sera un saas.
+
+Voici la stack : 
+- Backend: Acrhitecture Microservices en ASP.NET core avec EntityFramework comme ORM (code first)/connecté à une bdd PostgresSQL. Pour les calls asynchrone nous utiliserons une couche kafka. chaque service créera un topic spécific par evenement. Et pour les requetes direct (get) entre service en grpc. Chaque service est déployable via Kubernetes. 
+
+- UI: React/Typescript/vite/Playwright. 
+
 Le design reste à définir tout comme le logo. Mais le principe est un site "santé/bienveillance", donc un visuel simple comme celui d'Alan.
 
 
