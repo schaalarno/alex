@@ -1,0 +1,29 @@
+# AGENTS.md
+
+## Repo state
+
+- Pre-development: no application code, manifests, CI, or build/test/lint tooling. Don't go looking for a build pipeline or invent one.
+- `INSTRUCTIONS.md` is the project brief (French): product concept + **planned** stack (ASP.NET Core microservices, EF Core code-first + PostgreSQL, Kafka for async events, gRPC for sync calls, Kubernetes; UI: React/TypeScript/Vite/Playwright). It is a plan, not current state — verify before assuming any of it exists.
+- Building the app is gated on market research (`market-research/`): validate demand/offer/matching/business model with survey data before writing product code.
+
+## Language
+
+- All project docs, scripts, and generated reports are in French. Write user-facing content (docs, outreach messages, reports) in French.
+
+## market-research/
+
+Workflow (details in `market-research/README.md`): questionnaire → Google Forms → diffuse (goal ≥ 150 responses) → export responses to `data/reponses.csv` → analyze → MVP decisions. Wave 2 (paid panel, ~250 €) is a go/no-go that depends on wave 1 results; track outreach in `data/suivi-vague1.md`.
+
+### analyse.py
+
+- Stdlib only — no dependencies; don't add `requirements.txt` or install anything.
+- **No native Python on this machine** (PATH only has the Microsoft Store stub). Run scripts via WSL instead, e.g.:
+  `wsl -d Ubuntu --cd /mnt/c/works/@alex/market-research python3 analyse.py data/reponses.csv data/rapport.md`
+  (Ubuntu has Python 3.14.x; don't install anything to fix this — just use WSL.)
+- Run from `market-research/`:
+  ```powershell
+  python analyse.py data/reponses.csv data/rapport.md
+  ```
+- Test without real data: `python data/gen_test_csv.py` writes a synthetic `data/reponses_test.csv` (120 rows, seeded → reproducible, covers all 13 questions incl. multi-select Q6/Q7/Q11 and the Q13 scale). Run `analyse.py` against it; a good run prints no `⚠️` warnings and the report has all Q1–Q13 sections plus the two cross-tabs.
+- CSV format is a Google Forms export: header row = question texts; multi-select questions (Q6/Q7/Q11) get **one column per option**; Q13 is a 1–5 linear scale. Files are read as `utf-8-sig` (Google exports carry a BOM) — keep CSVs UTF-8.
+- Questions are resolved by **case-insensitive substring** match of the header against the `QUESTIONS` table in `analyse.py`. If you reword or renumber a question in `questionnaire.md`, update `QUESTIONS` in the same change, or that section will be missing from the report (a `⚠️` warning is printed).
