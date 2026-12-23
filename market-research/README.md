@@ -6,13 +6,14 @@ Kit complet pour valider le produit avant de coder.
 
 | Fichier | Rôle |
 |---|---|
-| `questionnaire.md` | Les 13 questions, prêtes à copier dans Google Forms |
+| `questionnaire.md` | Le questionnaire est prêt à copier dans Google Forms |
 | `consignes-google-forms.md` | Checklist de configuration du formulaire (taux de complétion) |
 | `diffusion.md` | Messages de diffusion + plan de vague 1 (réseau, 0 €) |
-| `analyse.py` | Script d'analyse de l'export CSV → rapport markdown |
-| `dashboard.html` + `dashboard.css` + `dashboard.js` | Dashboard dans le navigateur : lit `data/reponses.csv` en direct (logique identique à `analyse.py` : mêmes questions, mêmes croisements) |
-| `lancer-dashboard.bat` | Démarre un serveur local (WSL) et ouvre le dashboard |
-| `data/` | `suivi-vague1.md` (tracking) + `gen_test_csv.py` (jeu de données synthétique pour tester l'analyse) + `reponses.csv` (à créer : export des réponses) |
+| `analyse.js` | Script d'analyse de l'export CSV → rapport markdown (Node, sans dépendance) |
+| `dashboard.html` + `dashboard.css` + `dashboard.js` | Dashboard dans le navigateur : lit `data/reponses.csv` en direct (logique identique à `analyse.js` : mêmes questions, mêmes croisements) |
+| `serveur.js` | Petit serveur statique Node pour le dashboard (remplace l'ancien serveur WSL/Python) |
+| `lancer-dashboard.bat` | Démarre le serveur local (Node) et ouvre le dashboard |
+| `data/` | `suivi-vague1.md` (tracking) + `gen_test_csv.js` (jeu de données synthétique pour tester l'analyse) + `reponses.csv` (à créer : export des réponses) |
 
 ## Workflow
 
@@ -20,16 +21,15 @@ Kit complet pour valider le produit avant de coder.
 2. Tester soi-même (desktop + mobile), puis activer la collecte
 3. Diffuser la vague 1 selon `diffusion.md` (objectif : ≥ 150 réponses)
 4. Exporter les réponses en CSV → `data/reponses.csv`
-5. Analyser :
+5. Analyser (Node.js, sans dépendance — pas d'install à faire) :
    ```powershell
    cd market-research
-   python analyse.py data/reponses.csv data/rapport.md
+   node analyse.js data/reponses.csv data/rapport.md
    ```
-   > Ce poste n'a pas de Python natif (juste un stub Microsoft Store) : passer par WSL —
-   > `wsl -d Ubuntu --cd /mnt/c/works/@alex/market-research python3 analyse.py data/reponses.csv data/rapport.md`
-   > (ou installer Python d'abord : `winget install Python.Python.3.13`).
+   > Pour tester l'analyse sans données réelles :
+   > `node data/gen_test_csv.js` puis `node analyse.js data/reponses_test.csv data/rapport_test.md`
 6. Visualiser dans le navigateur : double-clicker `lancer-dashboard.bat`
-   (démarre un serveur local via WSL) → http://localhost:8000/dashboard.html
+   (démarre un serveur local via Node) → http://localhost:8000/dashboard.html
    Le dashboard lit `data/reponses.csv` en direct ; tant qu'il n'existe pas,
    il propose de charger le jeu de test (`data/reponses_test.csv`).
 7. Lire le rapport → décisions MVP (activités, mode groupe, tarif horaire, critères de matching, confiance)

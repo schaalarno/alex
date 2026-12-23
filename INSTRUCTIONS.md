@@ -16,8 +16,8 @@ Le kit d'étude de marché est prêt dans `market-research/` (questionnaire 13 q
 - [ ] Créer le formulaire Google Forms depuis `market-research/questionnaire.md`, en suivant `market-research/consignes-google-forms.md`
 - [ ] Le tester soi-même (desktop + mobile), puis activer la collecte
 - [ ] Diffuser la vague 1 selon `market-research/diffusion.md` : inviter ~300–400 personnes, objectif ≥ 150 réponses (suivi : `market-research/data/suivi-vague1.md`)
-- [ ] Exporter les réponses dans `market-research/data/reponses.csv`, puis analyser via WSL (pas de Python natif sur ce poste) :
-  `wsl -d Ubuntu --cd /mnt/c/works/@alex/market-research python3 analyse.py data/reponses.csv data/rapport.md`
+- [ ] Exporter les réponses dans `market-research/data/reponses.csv`, puis analyser (Node.js, sans dépendance) :
+  `node market-research/analyse.js market-research/data/reponses.csv market-research/data/rapport.md`
 - [ ] Lire le rapport (`market-research/data/rapport.md`) et décider du MVP : activités, mode groupe, tarif horaire, critères de matching, confiance
 - [ ] Go/no-go vague 2 : panel payant MIS Group (~250 € / 500 répondants) si les hypothèses tiennent mais que l'échantillon vague 1 est trop biaisé
 

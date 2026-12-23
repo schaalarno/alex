@@ -5,7 +5,7 @@
  * navigateur : data/reponses.csv  (repli : data/reponses_test.csv, jeu
  * synthétique pour prévisualiser le tableau de bord).
  *
- * La logique est alignée sur analyse.py :
+ * La logique est alignée sur analyse.js :
  *   - mêmes questions (table QUESTIONS ci-dessous), mêmes types
  *     ("single" = une valeur par ligne, "multi" = une colonne par option,
  *     "scale" = numérique 1..5) ;
@@ -14,7 +14,7 @@
  *
  * Le navigateur bloque fetch() en file:// → il faut servir le dossier en HTTP :
  *   lancer-dashboard.bat
- *   ou : wsl -d Ubuntu --cd <dossier market-research> python3 -m http.server 8000
+ *   ou : node serveur.js   (depuis le dossier market-research)
  *   puis : http://localhost:8000/dashboard.html
  *
  * Les fonctions pures (parseCSV, calculerStats…) sont exportées pour Node afin
@@ -26,7 +26,7 @@ const FICHIER_REAL = "data/reponses.csv";
 const FICHIER_TEST = "data/reponses_test.csv";
 
 // --- Définition du sondage ---------------------------------------------------
-// À garder synchronisée avec la table QUESTIONS de analyse.py
+// À garder synchronisée avec la table QUESTIONS de analyse.js
 // (id, sous-chaîne distinctive de l'en-tête CSV, type, titre court, question
 // complète, ordre de lecture des valeurs — ordre du questionnaire).
 const QUESTIONS = [
@@ -108,7 +108,7 @@ const QUESTIONS = [
 ];
 
 // Indicateurs clés (KPI) — les mêmes décisions produit que le résumé console
-// de analyse.py : ouverture, offre, demande, douleur, confiance.
+// de analyse.js : ouverture, offre, demande, douleur, confiance.
 const KPIS = [
   { indice: "Q5", titre: "Ouvert·e à rencontrer un·e inconnu·e", valeurs: ["Oui", "Oui, sous certaines conditions"], note: "« Oui » + « Oui, sous certaines conditions »" },
   { indice: "Q8", titre: "Prêt·e à payer", valeurs: ["Oui, tout à fait", "Probablement oui"], note: "« Oui, tout à fait » + « Probablement oui »" },
@@ -117,7 +117,7 @@ const KPIS = [
   { indice: "Q13", titre: "Confiance moyenne", moyenne: true, note: "échelle 1 → 5" },
 ];
 
-// Majorités à afficher (mêmes questions que le résumé console de analyse.py).
+// Majorités à afficher (mêmes questions que le résumé console de analyse.js).
 const SIGNAUX = [
   { indice: "Q4", titre: "Isolement" },
   { indice: "Q5", titre: "Ouverture à la rencontre" },
@@ -126,7 +126,7 @@ const SIGNAUX = [
   { indice: "Q10", titre: "Se faire payer" },
 ];
 
-// Croisements clés pour les décisions produit (mêmes que dans analyse.py).
+// Croisements clés pour les décisions produit (mêmes que dans analyse.js).
 const CROISEMENTS = [
   { a: "Q2", b: "Q5", explication: "Les personnes qui manquent de lien sont-elles plus ouvertes à rencontrer un·e inconnu·e ?" },
   { a: "Q4", b: "Q8", explication: "Les personnes qui se sentent isolées sont-elles plus ouvertes pour payer ce temps ?" },
@@ -169,7 +169,7 @@ function parseCSV(texte) {
 }
 
 // Colonnes (par index) dont l'en-tête contient la question (insensible à la casse),
-// exactement comme find_columns() de analyse.py.
+// exactement comme trouverColonnes() de analyse.js.
 function trouverColonnes(entetes, aiguille) {
   const bas = aiguille.toLowerCase();
   const indexes = [];
@@ -210,7 +210,7 @@ function statsSimple(lignes, idx, ordre, total) {
 }
 
 // Questions multi-réponses : une colonne par option ; une option est cochée
-// si la cellule est non vide (comme dans analyse.py). Les libellés sont les
+// si la cellule est non vide (comme dans analyse.js). Les libellés sont les
 // en-têtes moins le préfixe commun (= le texte de la question).
 function statsMulti(lignes, indexes, entetes, total) {
   const enTetes = indexes.map(i => entetes[i]);
@@ -272,7 +272,7 @@ function statsCroisement(lignes, idxA, ordreA, idxB, ordreB) {
   return { colonnes, lignes: lignesSorties };
 }
 
-// Assemble toutes les statistiques (miroir de main() de analyse.py).
+// Assemble toutes les statistiques (miroir de main() de analyse.js).
 function calculerStats(entetes, lignes) {
   const total = lignes.length;
   const avertissements = [];
@@ -566,8 +566,8 @@ function renduProtocoleFichier() {
     <pre class="code"><code># le plus simple :
 lancer-dashboard.bat
 
-# ou à la main (WSL, ce poste n'a pas de Python natif) :
-wsl -d Ubuntu --cd /mnt/c/works/@alex/market-research python3 -m http.server 8000 --bind 127.0.0.1</code></pre>
+# ou à la main (depuis le dossier market-research) :
+node serveur.js</code></pre>
     <p>Puis ouvrir <a href="http://localhost:8000/dashboard.html">http://localhost:8000/dashboard.html</a>.</p>
   </section>`;
 }
